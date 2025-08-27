@@ -1,0 +1,10 @@
+Components to Pong:
+Center Line
+Two ScoreTrackers
+Ball
+Two paddles
+
+Perhaps we have three classes:
+UI: Contains score counters and center line
+Ball: Contains ball, ball movement (bouncing), and out of bounds scoring logic
+Paddle: Contains user input logic and paddle movement logic
