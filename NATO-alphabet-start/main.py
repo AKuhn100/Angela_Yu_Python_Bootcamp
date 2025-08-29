@@ -26,17 +26,21 @@ import pandas
 
 # Load CSV
 data = pandas.read_csv("nato_phonetic_alphabet.csv")
-print(data)
+# print(data)
 
 # Create dictionary in desired format using comprehension
 dict = {row.letter:row.code for (index, row) in data.iterrows()}
-print(dict)
+# print(dict)
 
 #TODO 2. Create a list of the phonetic code words from a word that the user inputs.
 
-# Ask for word
-input_word = input("Give me a word and I will tell you the Nato Phonetic spelling of it:")
-
 # Use list comprehension to collect code words and print
-np_spelling = [dict[letter] for letter in input_word.upper()]
-print(np_spelling)
+def convert_string(input_word):
+    try:
+        np_spelling = [dict[letter] for letter in input_word.upper()]
+        print(np_spelling)
+    except KeyError:
+        print("Please only provide letters in the english alphabet")
+        convert_string(input_word=input("Give me a word and I will tell you the Nato Phonetic spelling of it:"))
+
+convert_string(input_word = input("Give me a word and I will tell you the Nato Phonetic spelling of it:"))

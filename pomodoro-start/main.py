@@ -21,9 +21,9 @@ def reset():
 
 def start_timer():
     global rep
-    work_seconds = WORK_MIN
-    short_break_seconds = SHORT_BREAK_MIN
-    long_break_seconds = LONG_BREAK_MIN
+    work_seconds = WORK_MIN * 60
+    short_break_seconds = SHORT_BREAK_MIN * 60
+    long_break_seconds = LONG_BREAK_MIN * 60
     if rep < 8:
         if rep % 2 == 0:
             count_down(work_seconds)
